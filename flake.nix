@@ -62,10 +62,9 @@
         ''
       );
       buildRawEnv=(names: pkgs.runCommand "archpkgs-env" {} (envBuilder names));
-    in {
+    in builtins.mapAttrs (name: _: buildRaw name) archive //{
       inherit db;
-      raw=builtins.mapAttrs (name: _: buildRaw name) archive;
-      rawEnv=builtins.mapAttrs (name: _: buildRawEnv [name]) archive //{__functor=buildRawEnv;};
+      env=builtins.mapAttrs (name: _: buildRawEnv [name]) archive //{__functor=buildRawEnv;};
     };
     in {
       __functor = self: generateOutput;
